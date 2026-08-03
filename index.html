@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>CloudChief — Built for the Complex. Ready for Yours.</title>
+<title>CloudChief — Data Architecture & Salesforce for Nonprofits</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
 <style>
   *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -66,6 +66,8 @@
   .trust-tags { display:flex; justify-content:center; gap:10px; flex-wrap:wrap; }
   .trust-tag { font-size:12px; color:var(--ink-mid); font-weight:500; background:white; border:1px solid var(--border); padding:5px 14px; border-radius:100px; display:flex; align-items:center; gap:6px; }
   .trust-tag::before { content:''; width:5px; height:5px; border-radius:50%; background:var(--teal); display:inline-block; flex-shrink:0; }
+  .trust-tag.highlight { border-color:var(--blue); color:var(--blue); background:var(--blue-light); }
+  .trust-tag.highlight::before { background:var(--blue); }
 
   /* SECTIONS */
   .section-wrap { max-width:1160px; margin:0 auto; padding:0 56px; }
@@ -79,12 +81,45 @@
   .services-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:22px; }
   .service-card { border:1px solid var(--border); border-radius:14px; padding:34px; background:white; transition:border-color 0.2s,transform 0.2s,box-shadow 0.2s; }
   .service-card:hover { border-color:var(--blue); transform:translateY(-3px); box-shadow:0 8px 28px rgba(26,108,240,0.09); }
+  .service-card.featured-service { border-color:var(--blue); background:var(--blue-light); }
   .service-icon { width:46px; height:46px; border-radius:11px; margin-bottom:22px; display:flex; align-items:center; justify-content:center; font-size:20px; }
   .icon-blue { background:var(--blue-light); } .icon-teal { background:var(--teal-light); } .icon-slate { background:#eef1f6; }
+  .featured-service .icon-blue { background:white; }
   .service-card h3 { font-family:var(--serif); font-size:21px; color:var(--ink); margin-bottom:12px; line-height:1.2; }
   .service-card p { font-size:14px; color:var(--ink-mid); line-height:1.75; font-weight:300; }
   .service-pill { display:inline-block; margin-top:18px; font-size:11px; font-weight:500; padding:4px 12px; border-radius:100px; }
   .pill-blue { background:var(--blue-light); color:var(--blue); } .pill-teal { background:var(--teal-light); color:var(--teal); } .pill-grey { background:#eef1f6; color:var(--ink-mid); }
+  .featured-service .pill-blue { background:white; }
+
+  /* CROSSWALK */
+  .crosswalk { background:var(--ink); padding:100px 0; }
+  .crosswalk .section-tag { color:var(--teal); }
+  .crosswalk .section-h2 { color:white; }
+  .crosswalk .section-sub { color:rgba(255,255,255,0.5); max-width:580px; }
+  .cw-header-labels { display:grid; grid-template-columns:1fr 48px 1fr; gap:12px; margin:48px 0 12px; padding:0 2px; }
+  .cwl { font-size:11px; font-weight:500; text-transform:uppercase; letter-spacing:1.5px; }
+  .cwl-left { color:rgba(255,255,255,0.3); }
+  .cwl-right { color:var(--teal); }
+  .cw-rows { display:flex; flex-direction:column; gap:10px; }
+  .cw-row { display:grid; grid-template-columns:1fr 48px 1fr; gap:12px; align-items:center; }
+  .cw-from { background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.08); border-radius:10px; padding:16px 20px; }
+  .cw-to { background:rgba(26,108,240,0.12); border:1px solid rgba(26,108,240,0.25); border-radius:10px; padding:16px 20px; }
+  .cw-arrow { text-align:center; color:var(--blue); font-size:18px; opacity:0.8; }
+  .cw-from-label { font-size:13px; color:rgba(255,255,255,0.55); font-weight:400; }
+  .cw-to-label { font-size:13px; color:white; font-weight:500; }
+  .cw-note-text { font-size:11px; color:rgba(255,255,255,0.35); margin-top:4px; font-weight:300; }
+  .cw-badge { font-size:10px; font-weight:500; padding:2px 8px; border-radius:100px; margin-top:6px; display:inline-block; }
+  .badge-rebuilt { background:rgba(239,68,68,0.2); color:#f87171; }
+  .badge-similar { background:rgba(13,148,136,0.2); color:#2dd4bf; }
+  .badge-new { background:rgba(96,165,250,0.18); color:#93c5fd; }
+  .crosswalk-callout { margin-top:40px; background:rgba(255,255,255,0.05); border:1px dashed rgba(255,255,255,0.15); border-radius:14px; padding:28px 32px; display:flex; align-items:flex-start; justify-content:space-between; gap:32px; flex-wrap:wrap; }
+  .crosswalk-callout p { font-size:15px; color:rgba(255,255,255,0.55); line-height:1.75; font-weight:300; max-width:520px; }
+  .crosswalk-callout p strong { color:white; font-weight:500; }
+  .cw-cta { margin-top:32px; display:flex; gap:14px; align-items:center; flex-wrap:wrap; }
+  .btn-teal { background:var(--teal); color:white; padding:14px 28px; border-radius:8px; font-size:15px; font-weight:500; font-family:var(--sans); border:none; cursor:pointer; transition:background 0.2s,transform 0.15s; text-decoration:none; display:inline-block; }
+  .btn-teal:hover { background:#0b7a70; transform:translateY(-1px); }
+  .btn-ghost { color:rgba(255,255,255,0.55); font-size:14px; font-weight:400; background:none; border:1.5px solid rgba(255,255,255,0.2); padding:13px 24px; border-radius:8px; cursor:pointer; font-family:var(--sans); transition:border-color 0.2s,color 0.2s; text-decoration:none; display:inline-block; }
+  .btn-ghost:hover { border-color:rgba(255,255,255,0.5); color:white; }
 
   /* WHO */
   .who { background:var(--surface); border-top:1px solid var(--border); border-bottom:1px solid var(--border); padding:100px 0; }
@@ -172,6 +207,9 @@
     .cta-box h2 { font-size:34px; }
     .trust-bar { padding:20px 24px; }
     footer { padding:28px 24px; flex-direction:column; align-items:flex-start; }
+    .cw-row { grid-template-columns:1fr 32px 1fr; gap:8px; }
+    .cw-header-labels { grid-template-columns:1fr 32px 1fr; gap:8px; }
+    .crosswalk-callout { flex-direction:column; }
   }
 </style>
 </head>
@@ -195,6 +233,7 @@
   </a>
   <div class="nav-links">
     <a href="#services">Services</a>
+    <a href="#migration">Migration</a>
     <a href="#who">Who I Help</a>
     <a href="#process">Process</a>
     <a href="#testimonials">Results</a>
@@ -206,9 +245,9 @@
 <section>
   <div class="hero">
     <div class="fade-up">
-      <div class="hero-eyebrow"><span class="eyebrow-dot"></span> Salesforce &middot; Cloud &middot; Data</div>
-      <h1>Your stack is<br>a mess.<br><em>I fix that.</em></h1>
-      <p class="hero-desc">I'm a Salesforce consultant, cloud solutions expert, and data engineer helping nonprofits and startups build systems that are clean, scalable, and built to last. If your stack is a mess — I'm the one you call.</p>
+      <div class="hero-eyebrow"><span class="eyebrow-dot"></span> Data Architecture &middot; Salesforce &middot; Cloud</div>
+      <h1>Your data is a<br>mess. <em>I design<br>the fix.</em></h1>
+      <p class="hero-desc">I'm a data architect and Salesforce consultant helping Chicago nonprofits bring order to their data chaos. From designing your data strategy to implementing Salesforce and building the pipelines that connect it all — every layer, one person, no handoffs.</p>
       <div class="hero-actions">
         <a href="#contact" class="btn-primary">Book a Free Discovery Call</a>
         <a href="#services" class="btn-secondary">See My Services</a>
@@ -222,7 +261,7 @@
         <div class="stat-card t-teal"><div class="stat-num teal">32+</div><div class="stat-label">Clients served</div></div>
         <div class="stat-wide">
           <div><strong>Built for the complex.</strong><p>Ready for yours.</p></div>
-          <div class="avail-pill">Available now</div>
+          <div class="avail-pill">Chicago-based</div>
         </div>
       </div>
     </div>
@@ -231,14 +270,15 @@
 
 <!-- TRUST BAR -->
 <div class="trust-bar">
-  <p>Trusted by nonprofits and startups across industries</p>
+  <p>Trusted by Chicago nonprofits and startups across industries</p>
   <div class="trust-tags">
+    <span class="trust-tag highlight">Data Architecture</span>
+    <span class="trust-tag highlight">NPSP → Nonprofit Cloud Migration</span>
+    <span class="trust-tag">Agentforce Nonprofit</span>
     <span class="trust-tag">NPSP Implementation</span>
-    <span class="trust-tag">Nonprofit Cloud</span>
     <span class="trust-tag">Sales Cloud</span>
     <span class="trust-tag">Service Cloud</span>
     <span class="trust-tag">Data Engineering</span>
-    <span class="trust-tag">Cloud Architecture</span>
     <span class="trust-tag">ETL &amp; Pipelines</span>
   </div>
 </div>
@@ -248,15 +288,21 @@
   <div class="section-wrap">
     <div class="services-header reveal">
       <div class="section-tag">What I do</div>
-      <h2 class="section-h2">End-to-end expertise.<br>No handoffs. No surprises.</h2>
-      <p class="section-sub">From implementation to ongoing support, I handle the full stack so you don't have to manage multiple vendors or explain your mess to someone new.</p>
+      <h2 class="section-h2">Strategy first.<br>Implementation second.</h2>
+      <p class="section-sub">Most consultants sell you a tool. I design the system — then build it. From data architecture to Salesforce implementation to the pipelines that tie everything together.</p>
     </div>
     <div class="services-grid">
+      <div class="service-card featured-service reveal">
+        <div class="service-icon icon-blue">🏗️</div>
+        <h3>Data Architecture &amp; Strategy</h3>
+        <p>Before you buy a tool, you need a plan. I map your data landscape — donor records, program data, grant tracking, financials — and design an architecture that makes it all work together.</p>
+        <span class="service-pill pill-blue">Strategy · Design · Roadmap</span>
+      </div>
       <div class="service-card reveal">
         <div class="service-icon icon-blue">☁️</div>
-        <h3>Salesforce Implementation</h3>
-        <p>Clean, configured, and built to scale. I implement Salesforce the right way — whether you're starting fresh or inheriting someone else's mess.</p>
-        <span class="service-pill pill-blue">NPSP · Nonprofit Cloud · Sales Cloud</span>
+        <h3>Salesforce Implementation &amp; Migration</h3>
+        <p>Clean implementations from scratch and NPSP → Nonprofit Cloud migrations handled properly. I implement Salesforce the right way at a fraction of what large firms charge.</p>
+        <span class="service-pill pill-blue">NPSP · Nonprofit Cloud · Agentforce</span>
       </div>
       <div class="service-card reveal">
         <div class="service-icon icon-teal">⚡</div>
@@ -271,22 +317,89 @@
         <span class="service-pill pill-grey">Pipelines · ETL · Reporting</span>
       </div>
       <div class="service-card reveal">
-        <div class="service-icon icon-blue">🔧</div>
-        <h3>System Audits &amp; Cleanup</h3>
-        <p>Inherited a broken Salesforce org or chaotic cloud setup? I audit, document, and fix what's broken before it costs you more.</p>
-        <span class="service-pill pill-blue">Audit · Cleanup · Documentation</span>
-      </div>
-      <div class="service-card reveal">
         <div class="service-icon icon-teal">🔄</div>
         <h3>Integrations</h3>
         <p>Connect your tools, eliminate manual work, and build data flows that run without you having to touch them every week.</p>
         <span class="service-pill pill-teal">APIs · Middleware · Sync</span>
       </div>
       <div class="service-card reveal">
-        <div class="service-icon icon-slate">📋</div>
-        <h3>Ongoing Support &amp; Retainers</h3>
-        <p>Stay supported after launch. Monthly retainer packages keep your systems healthy, your team trained, and your stack growing.</p>
-        <span class="service-pill pill-grey">Monthly · Flexible · Dedicated</span>
+        <div class="service-icon icon-blue">🔧</div>
+        <h3>System Audits &amp; Cleanup</h3>
+        <p>Inherited a broken Salesforce org or chaotic data setup? I audit, document, and fix what's broken before it costs you more.</p>
+        <span class="service-pill pill-blue">Audit · Cleanup · Documentation</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MIGRATION CROSSWALK -->
+<section class="crosswalk" id="migration">
+  <div class="section-wrap">
+    <div class="reveal">
+      <div class="section-tag">NPSP → Nonprofit Cloud</div>
+      <h2 class="section-h2">The Migration Crosswalk.</h2>
+      <p class="section-sub">Salesforce stopped adding features to NPSP in 2023. The future is Nonprofit Cloud and Agentforce Nonprofit — but the migration is a full re-implementation, not an upgrade. Here's what actually changes, and what I help you navigate.</p>
+    </div>
+
+    <div class="cw-header-labels reveal">
+      <span class="cwl cwl-left">Where you are (NPSP)</span>
+      <span></span>
+      <span class="cwl cwl-right">Where you're going (Nonprofit Cloud)</span>
+    </div>
+
+    <div class="cw-rows reveal">
+      <div class="cw-row">
+        <div class="cw-from"><div class="cw-from-label">Contacts &amp; Households</div></div>
+        <div class="cw-arrow">→</div>
+        <div class="cw-to"><div class="cw-to-label">Person Accounts</div><div class="cw-note-text">New data model — requires remapping</div><span class="cw-badge badge-rebuilt">Rebuilt</span></div>
+      </div>
+      <div class="cw-row">
+        <div class="cw-from"><div class="cw-from-label">NPSP Opportunities</div></div>
+        <div class="cw-arrow">→</div>
+        <div class="cw-to"><div class="cw-to-label">Fundraising Opportunities</div><div class="cw-note-text">Same concept, restructured data model</div><span class="cw-badge badge-similar">Similar</span></div>
+      </div>
+      <div class="cw-row">
+        <div class="cw-from"><div class="cw-from-label">Soft Credits</div></div>
+        <div class="cw-arrow">→</div>
+        <div class="cw-to"><div class="cw-to-label">Revenue Attribution</div><div class="cw-note-text">Fundamentally different — needs rebuild</div><span class="cw-badge badge-rebuilt">Rebuilt</span></div>
+      </div>
+      <div class="cw-row">
+        <div class="cw-from"><div class="cw-from-label">NPSP Relationships</div></div>
+        <div class="cw-arrow">→</div>
+        <div class="cw-to"><div class="cw-to-label">Relationships (new model)</div><div class="cw-note-text">Logic carries over, structure changes</div><span class="cw-badge badge-similar">Similar</span></div>
+      </div>
+      <div class="cw-row">
+        <div class="cw-from"><div class="cw-from-label">Affiliations</div></div>
+        <div class="cw-arrow">→</div>
+        <div class="cw-to"><div class="cw-to-label">Account-Contact Roles</div><div class="cw-note-text">Concept preserved, object structure updated</div><span class="cw-badge badge-similar">Similar</span></div>
+      </div>
+      <div class="cw-row">
+        <div class="cw-from"><div class="cw-from-label">Custom Report Types</div></div>
+        <div class="cw-arrow">→</div>
+        <div class="cw-to"><div class="cw-to-label">New Report Types</div><div class="cw-note-text">Old reports won't carry over — must rebuild</div><span class="cw-badge badge-rebuilt">Rebuilt</span></div>
+      </div>
+      <div class="cw-row">
+        <div class="cw-from"><div class="cw-from-label">Custom Objects &amp; Fields</div></div>
+        <div class="cw-arrow">→</div>
+        <div class="cw-to"><div class="cw-to-label">Require Migration Planning</div><div class="cw-note-text">Audit required to determine what moves and how</div><span class="cw-badge badge-rebuilt">Action needed</span></div>
+      </div>
+      <div class="cw-row">
+        <div class="cw-from"><div class="cw-from-label">Third-Party Integrations</div></div>
+        <div class="cw-arrow">→</div>
+        <div class="cw-to"><div class="cw-to-label">Require Remapping</div><div class="cw-note-text">API endpoints and object refs change — test everything</div><span class="cw-badge badge-rebuilt">Action needed</span></div>
+      </div>
+      <div class="cw-row">
+        <div class="cw-from"><div class="cw-from-label">—</div></div>
+        <div class="cw-arrow">→</div>
+        <div class="cw-to"><div class="cw-to-label">Agentforce AI Features</div><div class="cw-note-text">AI-powered fundraising, donor outreach, program management — only in Nonprofit Cloud</div><span class="cw-badge badge-new">New</span></div>
+      </div>
+    </div>
+
+    <div class="crosswalk-callout reveal">
+      <p><strong>The migration is a re-implementation, not an upgrade.</strong> There's no "click to migrate" button. Your data, reports, integrations, and custom objects all need to be planned, mapped, and moved intentionally. I've done this. I can scope exactly what it takes for your org — and do it at a price that makes sense for a nonprofit.</p>
+      <div class="cw-cta">
+        <a href="#contact" class="btn-teal">Get a Migration Assessment</a>
+        <a href="mailto:meridiancoresolutionsllc@gmail.com" class="btn-ghost">Email me directly</a>
       </div>
     </div>
   </div>
@@ -299,7 +412,7 @@
       <div class="reveal">
         <div class="section-tag">Who I work with</div>
         <h2>Built for nonprofits<br>and startups.</h2>
-        <p class="who-desc">I work with two types of organizations — nonprofits navigating complex donor and program data, and startups moving fast and needing systems that keep up. Both deserve implementation that's done right the first time.</p>
+        <p class="who-desc">I work with two types of organizations — Chicago nonprofits navigating complex donor, program, and grant data, and startups moving fast and needing systems that keep up. Both deserve implementation that's done right the first time, at a price that makes sense.</p>
         <a href="mailto:meridiancoresolutionsllc@gmail.com" class="btn-primary">Get in Touch</a>
       </div>
       <div class="audience-cards reveal">
@@ -307,7 +420,7 @@
           <div class="aud-dot dot-blue"></div>
           <div>
             <h4>Nonprofits</h4>
-            <p>Using NPSP or Nonprofit Cloud, managing donor data, grant tracking, and program reporting — I help you get the most out of Salesforce without the chaos.</p>
+            <p>Managing donor data, grant tracking, and program reporting across too many systems — I design the architecture and implement the tools to bring it all together.</p>
           </div>
         </div>
         <div class="audience-card">
@@ -373,7 +486,7 @@
       <div class="step reveal">
         <div class="step-num">1</div>
         <h4>Discovery Call</h4>
-        <p>Free 30-minute call to understand your situation, your stack, and what's actually broken.</p>
+        <p>Free 30-minute call to understand your data landscape, your tools, and where the real problems are.</p>
       </div>
       <div class="step reveal delay-1">
         <div class="step-num">2</div>
@@ -398,9 +511,9 @@
 <section class="cta-section" id="contact">
   <div class="section-wrap">
     <div class="cta-box reveal">
-      <h2>If your stack is a mess,<br><em>I'm the one you call.</em></h2>
+      <h2>Your nonprofit runs on data.<br><em>Let's make it work.</em></h2>
       <div class="cta-right">
-        <p>Book a free 30-minute discovery call. No pitch. No pressure. Just an honest look at what you need.</p>
+        <p>Book a free 30-minute discovery call. No pitch. No pressure. Just an honest look at what you need and what it'll cost.</p>
         <a href="#contact" class="btn-white">Book a Call — Coming Soon</a>
         <a href="mailto:meridiancoresolutionsllc@gmail.com" class="cta-secondary-link">Or email meridiancoresolutionsllc@gmail.com</a>
       </div>
@@ -427,6 +540,7 @@
   <span class="footer-tagline">Built for the complex. Ready for yours.</span>
   <div class="footer-links">
     <a href="#services">Services</a>
+    <a href="#migration">Migration</a>
     <a href="#who">Who I Help</a>
     <a href="#process">Process</a>
     <a href="mailto:meridiancoresolutionsllc@gmail.com">Contact</a>
