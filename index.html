@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-<title>CloudChief — Data Architecture & Salesforce for Nonprofits</title>
+<title>CloudChief — Salesforce & Data Systems for Chicago Nonprofits</title>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet"/>
 <style>
   *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
@@ -91,35 +91,31 @@
   .pill-blue { background:var(--blue-light); color:var(--blue); } .pill-teal { background:var(--teal-light); color:var(--teal); } .pill-grey { background:#eef1f6; color:var(--ink-mid); }
   .featured-service .pill-blue { background:white; }
 
-  /* CROSSWALK */
-  .crosswalk { background:var(--ink); padding:100px 0; }
-  .crosswalk .section-tag { color:var(--teal); }
-  .crosswalk .section-h2 { color:white; }
-  .crosswalk .section-sub { color:rgba(255,255,255,0.5); max-width:580px; }
-  .cw-header-labels { display:grid; grid-template-columns:1fr 48px 1fr; gap:12px; margin:48px 0 12px; padding:0 2px; }
-  .cwl { font-size:11px; font-weight:500; text-transform:uppercase; letter-spacing:1.5px; }
-  .cwl-left { color:rgba(255,255,255,0.3); }
-  .cwl-right { color:var(--teal); }
-  .cw-rows { display:flex; flex-direction:column; gap:10px; }
-  .cw-row { display:grid; grid-template-columns:1fr 48px 1fr; gap:12px; align-items:center; }
-  .cw-from { background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.08); border-radius:10px; padding:16px 20px; }
-  .cw-to { background:rgba(26,108,240,0.12); border:1px solid rgba(26,108,240,0.25); border-radius:10px; padding:16px 20px; }
-  .cw-arrow { text-align:center; color:var(--blue); font-size:18px; opacity:0.8; }
-  .cw-from-label { font-size:13px; color:rgba(255,255,255,0.55); font-weight:400; }
-  .cw-to-label { font-size:13px; color:white; font-weight:500; }
-  .cw-note-text { font-size:11px; color:rgba(255,255,255,0.35); margin-top:4px; font-weight:300; }
-  .cw-badge { font-size:10px; font-weight:500; padding:2px 8px; border-radius:100px; margin-top:6px; display:inline-block; }
-  .badge-rebuilt { background:rgba(239,68,68,0.2); color:#f87171; }
-  .badge-similar { background:rgba(13,148,136,0.2); color:#2dd4bf; }
-  .badge-new { background:rgba(96,165,250,0.18); color:#93c5fd; }
-  .crosswalk-callout { margin-top:40px; background:rgba(255,255,255,0.05); border:1px dashed rgba(255,255,255,0.15); border-radius:14px; padding:28px 32px; display:flex; align-items:flex-start; justify-content:space-between; gap:32px; flex-wrap:wrap; }
-  .crosswalk-callout p { font-size:15px; color:rgba(255,255,255,0.55); line-height:1.75; font-weight:300; max-width:520px; }
-  .crosswalk-callout p strong { color:white; font-weight:500; }
-  .cw-cta { margin-top:32px; display:flex; gap:14px; align-items:center; flex-wrap:wrap; }
+  /* STARTING FROM ZERO */
+  .zero { background:var(--ink); padding:100px 0; }
+  .zero .section-tag { color:var(--teal); }
+  .zero .section-h2 { color:white; }
+  .zero .section-sub { color:rgba(255,255,255,0.5); max-width:580px; }
+  .zero-grid { display:grid; grid-template-columns:1fr 1fr; gap:48px; margin-top:56px; align-items:start; }
+  .cost-cards { display:flex; flex-direction:column; gap:14px; }
+  .cost-card { background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.1); border-radius:12px; padding:22px 26px; display:flex; gap:16px; align-items:flex-start; }
+  .cost-icon { font-size:20px; flex-shrink:0; margin-top:2px; }
+  .cost-card h4 { font-size:14px; font-weight:500; color:white; margin-bottom:6px; }
+  .cost-card p { font-size:13px; color:rgba(255,255,255,0.5); line-height:1.65; font-weight:300; }
+  .zero-right { display:flex; flex-direction:column; gap:14px; }
+  .outcome-card { background:rgba(26,108,240,0.12); border:1px solid rgba(26,108,240,0.25); border-radius:12px; padding:22px 26px; }
+  .outcome-label { font-size:11px; font-weight:500; text-transform:uppercase; letter-spacing:1.2px; color:var(--teal); margin-bottom:10px; }
+  .outcome-card h4 { font-size:14px; font-weight:500; color:white; margin-bottom:6px; }
+  .outcome-card p { font-size:13px; color:rgba(255,255,255,0.55); line-height:1.65; font-weight:300; }
+  .zero-callout { margin-top:40px; background:rgba(255,255,255,0.05); border:1px dashed rgba(255,255,255,0.15); border-radius:14px; padding:28px 32px; display:flex; align-items:center; justify-content:space-between; gap:32px; flex-wrap:wrap; }
+  .zero-callout p { font-size:15px; color:rgba(255,255,255,0.55); line-height:1.75; font-weight:300; max-width:520px; }
+  .zero-callout p strong { color:white; font-weight:500; }
+  .zero-cta { display:flex; gap:14px; align-items:center; flex-wrap:wrap; flex-shrink:0; }
   .btn-teal { background:var(--teal); color:white; padding:14px 28px; border-radius:8px; font-size:15px; font-weight:500; font-family:var(--sans); border:none; cursor:pointer; transition:background 0.2s,transform 0.15s; text-decoration:none; display:inline-block; }
   .btn-teal:hover { background:#0b7a70; transform:translateY(-1px); }
   .btn-ghost { color:rgba(255,255,255,0.55); font-size:14px; font-weight:400; background:none; border:1.5px solid rgba(255,255,255,0.2); padding:13px 24px; border-radius:8px; cursor:pointer; font-family:var(--sans); transition:border-color 0.2s,color 0.2s; text-decoration:none; display:inline-block; }
   .btn-ghost:hover { border-color:rgba(255,255,255,0.5); color:white; }
+  @media(max-width:900px){ .zero-grid { grid-template-columns:1fr; gap:32px; } .zero-callout { flex-direction:column; } }
 
   /* WHO */
   .who { background:var(--surface); border-top:1px solid var(--border); border-bottom:1px solid var(--border); padding:100px 0; }
@@ -233,7 +229,7 @@
   </a>
   <div class="nav-links">
     <a href="#services">Services</a>
-    <a href="#migration">Migration</a>
+    <a href="#zero">Getting Started</a>
     <a href="#who">Who I Help</a>
     <a href="#process">Process</a>
     <a href="#testimonials">Results</a>
@@ -247,7 +243,7 @@
     <div class="fade-up">
       <div class="hero-eyebrow"><span class="eyebrow-dot"></span> Data Architecture &middot; Salesforce &middot; Cloud</div>
       <h1>Your data is a<br>mess. <em>I design<br>the fix.</em></h1>
-      <p class="hero-desc">I'm a data architect and Salesforce consultant helping Chicago nonprofits bring order to their data chaos. From designing your data strategy to implementing Salesforce and building the pipelines that connect it all — every layer, one person, no handoffs.</p>
+      <p class="hero-desc">I'm a data architect and Salesforce consultant helping Chicago nonprofits build their first real data system — from scratch. If you're still running on spreadsheets and gut instinct, I'll design the architecture, implement the tools, and make sure your data actually works for your mission.</p>
       <div class="hero-actions">
         <a href="#contact" class="btn-primary">Book a Free Discovery Call</a>
         <a href="#services" class="btn-secondary">See My Services</a>
@@ -272,14 +268,14 @@
 <div class="trust-bar">
   <p>Trusted by Chicago nonprofits and startups across industries</p>
   <div class="trust-tags">
+    <span class="trust-tag highlight">First-Time Salesforce Implementation</span>
     <span class="trust-tag highlight">Data Architecture</span>
-    <span class="trust-tag highlight">NPSP → Nonprofit Cloud Migration</span>
-    <span class="trust-tag">Agentforce Nonprofit</span>
-    <span class="trust-tag">NPSP Implementation</span>
-    <span class="trust-tag">Sales Cloud</span>
-    <span class="trust-tag">Service Cloud</span>
+    <span class="trust-tag">Nonprofit Cloud</span>
+    <span class="trust-tag">Donor Data Management</span>
+    <span class="trust-tag">Grant Reporting Systems</span>
     <span class="trust-tag">Data Engineering</span>
     <span class="trust-tag">ETL &amp; Pipelines</span>
+    <span class="trust-tag">Sales Cloud</span>
   </div>
 </div>
 
@@ -288,8 +284,8 @@
   <div class="section-wrap">
     <div class="services-header reveal">
       <div class="section-tag">What I do</div>
-      <h2 class="section-h2">Strategy first.<br>Implementation second.</h2>
-      <p class="section-sub">Most consultants sell you a tool. I design the system — then build it. From data architecture to Salesforce implementation to the pipelines that tie everything together.</p>
+      <h2 class="section-h2">Start clean.<br>Build it right.</h2>
+      <p class="section-sub">Most nonprofits wait too long to get a real data system. When they finally do, someone sells them a tool without a plan. I design the system first — then build it, so you're not cleaning up a mess two years from now.</p>
     </div>
     <div class="services-grid">
       <div class="service-card featured-service reveal">
@@ -300,9 +296,9 @@
       </div>
       <div class="service-card reveal">
         <div class="service-icon icon-blue">☁️</div>
-        <h3>Salesforce Implementation &amp; Migration</h3>
-        <p>Clean implementations from scratch and NPSP → Nonprofit Cloud migrations handled properly. I implement Salesforce the right way at a fraction of what large firms charge.</p>
-        <span class="service-pill pill-blue">NPSP · Nonprofit Cloud · Agentforce</span>
+        <h3>Salesforce Implementation</h3>
+        <p>First-time Salesforce setup done right. I configure Nonprofit Cloud for how your organization actually works — donor management, program tracking, grant reporting — built to last, not to be rebuilt in two years.</p>
+        <span class="service-pill pill-blue">Nonprofit Cloud · NPSP · Sales Cloud</span>
       </div>
       <div class="service-card reveal">
         <div class="service-icon icon-teal">⚡</div>
@@ -332,73 +328,77 @@
   </div>
 </section>
 
-<!-- MIGRATION CROSSWALK -->
-<section class="crosswalk" id="migration">
+<!-- STARTING FROM ZERO -->
+<section class="zero" id="zero">
   <div class="section-wrap">
     <div class="reveal">
-      <div class="section-tag">NPSP → Nonprofit Cloud</div>
-      <h2 class="section-h2">The Migration Crosswalk.</h2>
-      <p class="section-sub">Salesforce stopped adding features to NPSP in 2023. The future is Nonprofit Cloud and Agentforce Nonprofit — but the migration is a full re-implementation, not an upgrade. Here's what actually changes, and what I help you navigate.</p>
+      <div class="section-tag">Starting from scratch</div>
+      <h2 class="section-h2">No system yet?<br>That's the best place to start.</h2>
+      <p class="section-sub">Most nonprofits wait years before implementing a real data system. By then, donor history lives in someone's inbox, grant data is in three spreadsheets, and program outcomes are a guess. Starting fresh means doing it right from day one.</p>
     </div>
 
-    <div class="cw-header-labels reveal">
-      <span class="cwl cwl-left">Where you are (NPSP)</span>
-      <span></span>
-      <span class="cwl cwl-right">Where you're going (Nonprofit Cloud)</span>
+    <div class="zero-grid">
+      <div class="cost-cards reveal">
+        <p style="font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:1.4px;color:rgba(255,255,255,0.3);margin-bottom:8px;">What running on spreadsheets actually costs you</p>
+        <div class="cost-card">
+          <div class="cost-icon">📋</div>
+          <div>
+            <h4>Grant reporting takes weeks instead of hours</h4>
+            <p>When your program data is in spreadsheets, every funder report is a manual project. A proper system makes it a few clicks.</p>
+          </div>
+        </div>
+        <div class="cost-card">
+          <div class="cost-icon">🚪</div>
+          <div>
+            <h4>Donor knowledge walks out the door</h4>
+            <p>When your development director leaves, they take years of relationship context with them. A real CRM keeps that knowledge with your org.</p>
+          </div>
+        </div>
+        <div class="cost-card">
+          <div class="cost-icon">📉</div>
+          <div>
+            <h4>You're leaving grants on the table</h4>
+            <p>Funders expect outcome data and impact reporting. If you can't produce it cleanly, you lose credibility — and renewals.</p>
+          </div>
+        </div>
+        <div class="cost-card">
+          <div class="cost-icon">⏱️</div>
+          <div>
+            <h4>Your team spends hours on data entry, not mission</h4>
+            <p>Manual tracking means your staff is doing data work instead of program work. That's a hidden cost most nonprofits don't calculate.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="zero-right reveal">
+        <p style="font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:1.4px;color:var(--teal);margin-bottom:8px;">What you get with a real system</p>
+        <div class="outcome-card">
+          <div class="outcome-label">Donor Management</div>
+          <h4>Every donor relationship in one place</h4>
+          <p>Full history, giving patterns, communication logs, and relationship context — accessible to your whole team, not just one person.</p>
+        </div>
+        <div class="outcome-card" style="margin-top:14px;">
+          <div class="outcome-label">Grant &amp; Program Reporting</div>
+          <h4>Reports that generate themselves</h4>
+          <p>When your data is structured correctly, funder reports, outcome summaries, and board dashboards take minutes, not days.</p>
+        </div>
+        <div class="outcome-card" style="margin-top:14px;">
+          <div class="outcome-label">Data Architecture</div>
+          <h4>Built for how your org actually works</h4>
+          <p>I don't install a generic Salesforce template. I map your programs, your data flows, your team's workflows — then build a system that fits.</p>
+        </div>
+        <div class="outcome-card" style="margin-top:14px;">
+          <div class="outcome-label">Pricing</div>
+          <h4>Affordable, flat-fee, no surprises</h4>
+          <p>Implementation priced for nonprofits — not enterprise. Clear scope, defined timeline, and a deliverable you can actually use on day one.</p>
+        </div>
+      </div>
     </div>
 
-    <div class="cw-rows reveal">
-      <div class="cw-row">
-        <div class="cw-from"><div class="cw-from-label">Contacts &amp; Households</div></div>
-        <div class="cw-arrow">→</div>
-        <div class="cw-to"><div class="cw-to-label">Person Accounts</div><div class="cw-note-text">New data model — requires remapping</div><span class="cw-badge badge-rebuilt">Rebuilt</span></div>
-      </div>
-      <div class="cw-row">
-        <div class="cw-from"><div class="cw-from-label">NPSP Opportunities</div></div>
-        <div class="cw-arrow">→</div>
-        <div class="cw-to"><div class="cw-to-label">Fundraising Opportunities</div><div class="cw-note-text">Same concept, restructured data model</div><span class="cw-badge badge-similar">Similar</span></div>
-      </div>
-      <div class="cw-row">
-        <div class="cw-from"><div class="cw-from-label">Soft Credits</div></div>
-        <div class="cw-arrow">→</div>
-        <div class="cw-to"><div class="cw-to-label">Revenue Attribution</div><div class="cw-note-text">Fundamentally different — needs rebuild</div><span class="cw-badge badge-rebuilt">Rebuilt</span></div>
-      </div>
-      <div class="cw-row">
-        <div class="cw-from"><div class="cw-from-label">NPSP Relationships</div></div>
-        <div class="cw-arrow">→</div>
-        <div class="cw-to"><div class="cw-to-label">Relationships (new model)</div><div class="cw-note-text">Logic carries over, structure changes</div><span class="cw-badge badge-similar">Similar</span></div>
-      </div>
-      <div class="cw-row">
-        <div class="cw-from"><div class="cw-from-label">Affiliations</div></div>
-        <div class="cw-arrow">→</div>
-        <div class="cw-to"><div class="cw-to-label">Account-Contact Roles</div><div class="cw-note-text">Concept preserved, object structure updated</div><span class="cw-badge badge-similar">Similar</span></div>
-      </div>
-      <div class="cw-row">
-        <div class="cw-from"><div class="cw-from-label">Custom Report Types</div></div>
-        <div class="cw-arrow">→</div>
-        <div class="cw-to"><div class="cw-to-label">New Report Types</div><div class="cw-note-text">Old reports won't carry over — must rebuild</div><span class="cw-badge badge-rebuilt">Rebuilt</span></div>
-      </div>
-      <div class="cw-row">
-        <div class="cw-from"><div class="cw-from-label">Custom Objects &amp; Fields</div></div>
-        <div class="cw-arrow">→</div>
-        <div class="cw-to"><div class="cw-to-label">Require Migration Planning</div><div class="cw-note-text">Audit required to determine what moves and how</div><span class="cw-badge badge-rebuilt">Action needed</span></div>
-      </div>
-      <div class="cw-row">
-        <div class="cw-from"><div class="cw-from-label">Third-Party Integrations</div></div>
-        <div class="cw-arrow">→</div>
-        <div class="cw-to"><div class="cw-to-label">Require Remapping</div><div class="cw-note-text">API endpoints and object refs change — test everything</div><span class="cw-badge badge-rebuilt">Action needed</span></div>
-      </div>
-      <div class="cw-row">
-        <div class="cw-from"><div class="cw-from-label">—</div></div>
-        <div class="cw-arrow">→</div>
-        <div class="cw-to"><div class="cw-to-label">Agentforce AI Features</div><div class="cw-note-text">AI-powered fundraising, donor outreach, program management — only in Nonprofit Cloud</div><span class="cw-badge badge-new">New</span></div>
-      </div>
-    </div>
-
-    <div class="crosswalk-callout reveal">
-      <p><strong>The migration is a re-implementation, not an upgrade.</strong> There's no "click to migrate" button. Your data, reports, integrations, and custom objects all need to be planned, mapped, and moved intentionally. I've done this. I can scope exactly what it takes for your org — and do it at a price that makes sense for a nonprofit.</p>
-      <div class="cw-cta">
-        <a href="#contact" class="btn-teal">Get a Migration Assessment</a>
+    <div class="zero-callout reveal">
+      <p><strong>You don't need to know what you need.</strong> That's what the discovery call is for. I'll ask the right questions, map out what a system for your org would look like, and give you a clear picture of cost and timeline — before you commit to anything.</p>
+      <div class="zero-cta">
+        <a href="#contact" class="btn-teal">Book a Free Discovery Call</a>
         <a href="mailto:meridiancoresolutionsllc@gmail.com" class="btn-ghost">Email me directly</a>
       </div>
     </div>
@@ -412,7 +412,7 @@
       <div class="reveal">
         <div class="section-tag">Who I work with</div>
         <h2>Built for nonprofits<br>and startups.</h2>
-        <p class="who-desc">I work with two types of organizations — Chicago nonprofits navigating complex donor, program, and grant data, and startups moving fast and needing systems that keep up. Both deserve implementation that's done right the first time, at a price that makes sense.</p>
+        <p class="who-desc">I work with two types of organizations — Chicago nonprofits building their first real data system from scratch, and startups moving fast and needing infrastructure that keeps up. Both deserve implementation done right the first time, at a price that makes sense for their budget.</p>
         <a href="mailto:meridiancoresolutionsllc@gmail.com" class="btn-primary">Get in Touch</a>
       </div>
       <div class="audience-cards reveal">
@@ -486,7 +486,7 @@
       <div class="step reveal">
         <div class="step-num">1</div>
         <h4>Discovery Call</h4>
-        <p>Free 30-minute call to understand your data landscape, your tools, and where the real problems are.</p>
+        <p>Free 30-minute call to understand your org, your data situation, and what a real system would look like for you.</p>
       </div>
       <div class="step reveal delay-1">
         <div class="step-num">2</div>
@@ -511,7 +511,7 @@
 <section class="cta-section" id="contact">
   <div class="section-wrap">
     <div class="cta-box reveal">
-      <h2>Your nonprofit runs on data.<br><em>Let's make it work.</em></h2>
+      <h2>Still running on<br>spreadsheets? <em>Let's fix that.</em></h2>
       <div class="cta-right">
         <p>Book a free 30-minute discovery call. No pitch. No pressure. Just an honest look at what you need and what it'll cost.</p>
         <a href="#contact" class="btn-white">Book a Call — Coming Soon</a>
@@ -540,7 +540,7 @@
   <span class="footer-tagline">Built for the complex. Ready for yours.</span>
   <div class="footer-links">
     <a href="#services">Services</a>
-    <a href="#migration">Migration</a>
+    <a href="#zero">Getting Started</a>
     <a href="#who">Who I Help</a>
     <a href="#process">Process</a>
     <a href="mailto:meridiancoresolutionsllc@gmail.com">Contact</a>
